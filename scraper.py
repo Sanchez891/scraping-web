@@ -10,8 +10,8 @@ logger = logging.getLogger(__name__)
 
 def parsear_argumentos():
     parser = argparse.ArgumentParser(description="Scraping de empresas")
-    parser.add_argument("--rubro", type=str, help="Filtrar por rubro (ej: --rubro 'Tecnologia')")
-    parser.add_argument("--ciudad", type=str, help="Filtrar por ciudad (ej: --ciudad 'Buenos Aires')")
+    parser.add_argument("--rubro", type=str, help="Filtrar por rubro (ej: --rubro 'Servicios', 'Herramienta', 'Construcción')")
+    parser.add_argument("--ciudad", type=str, help="Filtrar por ciudad (ej: --ciudad 'BUENOS AIRES', 'CÓRDOBA', 'SANTA FE')")
     parser.add_argument("--por-rubro", action="store_true", help="Mostrar empresas agrupadas por rubro en pantalla")
     parser.add_argument("--por-ciudad", action="store_true", help="Mostrar empresas agrupadas por ciudad en pantalla")
     return parser.parse_args()

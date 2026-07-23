@@ -61,8 +61,10 @@ Scraping de empresas
 
 options:
   -h, --help       show this help message and exit
-  --rubro RUBRO    Filtrar por rubro (ej: --rubro 'Tecnologia')
-  --ciudad CIUDAD  Filtrar por ciudad (ej: --ciudad 'Buenos Aires')
+  --rubro RUBRO    Filtrar por rubro (ej: --rubro 'Servicios',
+                   'Herramienta', 'Construccion')
+  --ciudad CIUDAD  Filtrar por ciudad (ej: --ciudad 'BUENOS AIRES',
+                   'CORDOBA', 'SANTA FE')
   --por-rubro      Mostrar empresas agrupadas por rubro en pantalla
   --por-ciudad     Mostrar empresas agrupadas por ciudad en pantalla
 ```
@@ -71,17 +73,17 @@ options:
 
 Filtrar solo por ciudad:
 ```bash
-python scraper.py --ciudad "Buenos Aires"
+python scraper.py --ciudad "BUENOS AIRES"
 ```
 
 Filtrar solo por rubro:
 ```bash
-python scraper.py --rubro "Tecnologia"
+python scraper.py --rubro "Servicios"
 ```
 
 Combinar ambos filtros:
 ```bash
-python scraper.py --rubro "Tecnologia" --ciudad "Cordoba"
+python scraper.py --rubro "Herramienta" --ciudad "SANTA FE"
 ```
 
 ### Agrupacion en pantalla
@@ -98,11 +100,11 @@ python scraper.py --por-ciudad
 
 Combinar filtro con agrupacion:
 ```bash
-python scraper.py --ciudad "Buenos Aires" --por-rubro
+python scraper.py --ciudad "BUENOS AIRES" --por-rubro
 ```
 
 > **Nota:** Los filtros son case-insensitive. Ej: `--ciudad "buenos aires"` 
-> funciona igual que `--ciudad "Buenos Aires"`.
+> funciona igual que `--ciudad "BUENOS AIRES"`.
 
 ## Salida
 

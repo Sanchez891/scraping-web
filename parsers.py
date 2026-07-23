@@ -45,7 +45,8 @@ def parsear_html():
 
 
 def transformar_a_lista(filas):
-    lista_empresas = []
+    conjunto_empresas = set()
+    duplicados = 0
     for i, fila in enumerate(filas, 1):
         columnas = fila.find_all("td")
         try:
@@ -61,10 +62,15 @@ def transformar_a_lista(filas):
             )
             if not empresa.es_valida():
                 logger.warning(f"Fila {i}: datos invalidos - empresa='{empresa.empresa}', email='{empresa.gmail}'")
-            lista_empresas.append(empresa)
+            if empresa in conjunto_empresas:
+                duplicados += 1
+                continue
+            conjunto_empresas.add(empresa)
         except (IndexError, KeyError) as e:
             logger.error(f"Error procesando fila {i}: {e}. La estructura de la tabla puede haber cambiado.")
-    return lista_empresas
+    if duplicados:
+        logger.info(f"Se eliminaron {duplicados} entradas duplicadas")
+    return list(conjunto_empresas)
 
 
 def filtrar_empresas(lista, rubro=None, ciudad=None):
